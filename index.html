@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Sweet Little Birthday Wonderland ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="floating-hearts-bg" class="floating-bg" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <audio id="bg-music" preload="none"></audio>
+
+  <header class="top-utility-bar" aria-label="Kontrol Kejutan">
+    <button id="music-toggle-btn" type="button" class="pill-btn music-btn" aria-pressed="false" title="Putar atau matikan musik latar">
+      <span id="music-icon" aria-hidden="true">🎵</span>
+      <span id="music-label">Music: OFF</span>
+    </button>
+
+    <button id="top-bunny-btn" type="button" class="pill-btn bunny-pill" title="Klik kelinci untuk pesan acak">
+      <span aria-hidden="true">🐰</span>
+      <span>Bunny Chat</span>
+    </button>
+
+    <button id="go-final-btn" type="button" class="pill-btn final-pill hidden-until-opened" title="Menuju halaman penutup">
+      <span aria-hidden="true">🌷</span>
+      <span>Final Page</span>
+    </button>
+  </header>
+
+  <div id="surprise-toast" class="surprise-toast hidden" role="status" aria-live="polite">
+    <span id="surprise-toast-text"></span>
+  </div>
+
+  <section id="opening-page" class="page active-page" aria-labelledby="opening-title">
+    <div class="deco-item deco-cloud-left float-slow" aria-hidden="true">☁️</div>
+    <div class="deco-item deco-cloud-right float-slow-reverse" aria-hidden="true">☁️</div>
+    <button type="button" class="deco-item deco-star interactive-deco float-twinkle" data-secret="star1" aria-label="Bintang kejutan 1">⭐</button>
+    <button type="button" class="deco-item deco-ribbon interactive-deco float-slow" data-secret="ribbon1" aria-label="Pita kejutan 1">🎀</button>
+    <button type="button" class="deco-item deco-bunny-corner interactive-deco float-bob" data-secret="bunnyOpening" aria-label="Kelinci kecil pembuka">
+      <svg viewBox="0 0 120 120" class="svg-bunny-sm" width="84" height="84">
+        <ellipse cx="44" cy="30" rx="10" ry="26" transform="rotate(-10 44 30)" fill="#ffd6e7" stroke="#8b4a6b" stroke-width="3"/>
+        <ellipse cx="44" cy="32" rx="5" ry="18" transform="rotate(-10 44 32)" fill="#ff9ec7"/>
+        <ellipse cx="76" cy="30" rx="10" ry="26" transform="rotate(10 76 30)" fill="#ffd6e7" stroke="#8b4a6b" stroke-width="3"/>
+        <ellipse cx="76" cy="32" rx="5" ry="18" transform="rotate(10 76 32)" fill="#ff9ec7"/>
+        <circle cx="60" cy="72" r="32" fill="#fff7fa" stroke="#8b4a6b" stroke-width="3"/>
+        <circle cx="48" cy="68" r="4" fill="#5c2c46"/>
+        <circle cx="72" cy="68" r="4" fill="#5c2c46"/>
+        <circle cx="46.8" cy="66.6" r="1.4" fill="#ffffff"/>
+        <circle cx="70.8" cy="66.6" r="1.4" fill="#ffffff"/>
+        <ellipse cx="42" cy="76" rx="6" ry="3.8" fill="#ff9ec7" opacity="0.7"/>
+        <ellipse cx="78" cy="76" rx="6" ry="3.8" fill="#ff9ec7" opacity="0.7"/>
+        <polygon points="60,73 56,78 64,78" fill="#ff7eb3"/>
+        <path d="M54 82 Q60 88 66 82" fill="none" stroke="#5c2c46" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="opening-card scrapbook-card">
+      <div class="ribbon-badge">🎀 Sweet Little Birthday Wonderland 🎀</div>
+      <h1 id="opening-title" class="playful-title">A Little Surprise For You!</h1>
+      <p class="opening-subtitle">Someone special deserves something sweet today.</p>
+
+      <div id="gift-box-visual" class="gift-box-stage" aria-hidden="true">
+        <svg viewBox="0 0 220 200" class="gift-svg" width="180" height="165">
+          <ellipse cx="110" cy="182" rx="68" ry="11" fill="rgba(139, 74, 107, 0.16)"/>
+          <rect x="44" y="92" width="132" height="84" rx="14" fill="#ff9ec7" stroke="#7d3c5d" stroke-width="3.5"/>
+          <rect x="99" y="92" width="22" height="84" fill="#fff4bd" stroke="#7d3c5d" stroke-width="2.5"/>
+          <rect x="44" y="124" width="132" height="16" fill="#fff4bd" stroke="#7d3c5d" stroke-width="2.5"/>
+          <g id="gift-lid-group" class="gift-lid">
+            <rect x="36" y="64" width="148" height="32" rx="10" fill="#ffb8d6" stroke="#7d3c5d" stroke-width="3.5"/>
+            <rect x="99" y="64" width="22" height="32" fill="#fff4bd" stroke="#7d3c5d" stroke-width="2.5"/>
+            <path d="M110 64 C85 32, 54 42, 68 64 Z" fill="#ffe3d3" stroke="#7d3c5d" stroke-width="3"/>
+            <path d="M110 64 C135 32, 166 42, 152 64 Z" fill="#ffe3d3" stroke="#7d3c5d" stroke-width="3"/>
+            <circle cx="110" cy="60" r="9" fill="#fff4bd" stroke="#7d3c5d" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+
+      <button id="open-gift-btn" type="button" class="btn-wonderland primary-cta">
+        OPEN YOUR GIFT ♡
+      </button>
+    </div>
+  </section>
+
+  <main id="wonderland-main" class="wonderland-main hidden-section" aria-label="Halaman Utama Kejutan Ulang Tahun">
+    <nav class="stage-nav" aria-label="Navigasi Tahap Kejutan">
+      <button type="button" class="stage-pill active-pill" data-target="cake-section">🎂 Cake</button>
+      <button type="button" class="stage-pill" data-target="bunny-run-section">🐇 Bunny Run</button>
+      <button type="button" class="stage-pill" data-target="letter-section">💌 Letter</button>
+      <button type="button" class="stage-pill" data-target="gallery-section">Polaroid</button>
+      <button type="button" class="stage-pill" data-target="surprises-section">✨ Surprises</button>
+      <button type="button" class="stage-pill" data-target="final-section">🌸 Finale</button>
+    </nav>
+
+    <section id="cake-section" class="wonderland-section card-surface" aria-labelledby="cake-heading">
+      <div class="section-header-row">
+        <span class="tag-pill pink-tag">🍓 Main Birthday Cake</span>
+        <button type="button" class="mini-secret-btn interactive-deco" data-secret="cakeRibbon" title="Klik pita kecil ini!">🎀</button>
+      </div>
+
+      <h2 id="cake-heading" class="playful-heading">Happy Birthday, <span id="birthday-person-name">Sweetheart</span>!</h2>
+      <p class="section-sub">A 5-tier pastel dream cake made just for your special day ♡</p>
+
+      <div class="cake-stage">
+        <div class="cake-illustration-wrap">
+          <svg id="five-tier-cake-svg" viewBox="0 0 360 390" class="cake-svg" role="img" aria-label="Kue ulang tahun lima tingkat berwarna pink dan krem dengan lilin di atasnya">
+            <defs>
+              <linearGradient id="tierPink1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffc8df"/>
+                <stop offset="100%" stop-color="#ff9ec7"/>
+              </linearGradient>
+              <linearGradient id="tierCream" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffdf7"/>
+                <stop offset="100%" stop-color="#ffe9d6"/>
+              </linearGradient>
+              <linearGradient id="tierLavender" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f1e8ff"/>
+                <stop offset="100%" stop-color="#decbff"/>
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="180" cy="364" rx="146" ry="16" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+            <ellipse cx="180" cy="361" rx="124" ry="9" fill="#ffd6e7"/>
+
+            <rect x="56" y="302" width="248" height="56" rx="16" fill="url(#tierPink1)" stroke="#7d3c5d" stroke-width="3"/>
+            <path d="M56 314 Q76 328 96 314 T136 314 T176 314 T216 314 T256 314 T304 314 L304 304 Q304 302 290 302 L70 302 Q56 302 56 304 Z" fill="url(#tierCream)" stroke="#7d3c5d" stroke-width="2.5"/>
+            <rect x="56" y="336" width="248" height="9" fill="#fff4bd"/>
+            <circle cx="95" cy="340" r="6" fill="#ff7eb3"/>
+            <circle cx="180" cy="340" r="7" fill="#d8b4fe"/>
+            <circle cx="265" cy="340" r="6" fill="#ff7eb3"/>
+
+            <rect x="78" y="250" width="204" height="52" rx="15" fill="url(#tierCream)" stroke="#7d3c5d" stroke-width="3"/>
+            <path d="M78 260 Q96 273 114 260 T150 260 T186 260 T222 260 T258 260 L282 260 L282 252 Q282 250 268 250 L92 250 Q78 250 78 252 Z" fill="#ffc2dc" stroke="#7d3c5d" stroke-width="2.5"/>
+            <ellipse cx="115" cy="285" rx="7" ry="8.5" fill="#ff5c8a" stroke="#7d3c5d" stroke-width="2"/>
+            <ellipse cx="180" cy="285" rx="7" ry="8.5" fill="#ff5c8a" stroke="#7d3c5d" stroke-width="2"/>
+            <ellipse cx="245" cy="285" rx="7" ry="8.5" fill="#ff5c8a" stroke="#7d3c5d" stroke-width="2"/>
+
+            <rect x="102" y="200" width="156" height="50" rx="14" fill="url(#tierLavender)" stroke="#7d3c5d" stroke-width="3"/>
+            <path d="M102 209 Q118 221 134 209 T166 209 T198 209 T230 209 L258 209 L258 202 Q258 200 246 200 L114 200 Q102 200 102 202 Z" fill="#fff4bd" stroke="#7d3c5d" stroke-width="2.5"/>
+            <polygon points="180,232 164,222 164,242" fill="#ff8ec2" stroke="#7d3c5d" stroke-width="2.2"/>
+            <polygon points="180,232 196,222 196,242" fill="#ff8ec2" stroke="#7d3c5d" stroke-width="2.2"/>
+            <circle cx="180" cy="232" r="5" fill="#fff4bd" stroke="#7d3c5d" stroke-width="2.2"/>
+
+            <rect x="124" y="152" width="112" height="48" rx="13" fill="url(#tierPink1)" stroke="#7d3c5d" stroke-width="3"/>
+            <path d="M124 160 Q138 171 152 160 T180 160 T208 160 L236 160 L236 154 Q236 152 224 152 L136 152 Q124 152 124 154 Z" fill="#ffe3d3" stroke="#7d3c5d" stroke-width="2.5"/>
+            <circle cx="148" cy="182" r="5" fill="#fff4bd"/>
+            <circle cx="180" cy="182" r="5" fill="#d8f0ff"/>
+            <circle cx="212" cy="182" r="5" fill="#fff4bd"/>
+
+            <rect x="144" y="108" width="72" height="44" rx="12" fill="url(#tierCream)" stroke="#7d3c5d" stroke-width="3"/>
+            <path d="M144 115 Q156 124 168 115 T192 115 L216 115 L216 110 Q216 108 206 108 L154 108 Q144 108 144 110 Z" fill="#ffb8d6" stroke="#7d3c5d" stroke-width="2.5"/>
+
+            <rect x="158" y="76" width="9" height="32" rx="3.5" fill="#ffd6e7" stroke="#7d3c5d" stroke-width="2.2"/>
+            <rect x="175.5" y="70" width="9" height="38" rx="3.5" fill="#fff4bd" stroke="#7d3c5d" stroke-width="2.2"/>
+            <rect x="193" y="76" width="9" height="32" rx="3.5" fill="#d8f0ff" stroke="#7d3c5d" stroke-width="2.2"/>
+
+            <g id="candle-flames" class="candle-flames">
+              <path class="flame" d="M162.5 55 C156 64, 158 74, 162.5 75 C167 74, 169 64, 162.5 55 Z" fill="#ffbe3b" stroke="#ff7b00" stroke-width="1.5"/>
+              <path class="flame" d="M180 48 C172.5 59, 175 69, 180 70 C185 69, 187.5 59, 180 48 Z" fill="#ffd166" stroke="#ff7b00" stroke-width="1.5"/>
+              <path class="flame" d="M197.5 55 C191 64, 193 74, 197.5 75 C202 74, 204 64, 197.5 55 Z" fill="#ffbe3b" stroke="#ff7b00" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <button id="cake-side-bunny" type="button" class="cake-bunny-btn interactive-deco" aria-label="Kelinci kecil di samping kue">
+          <svg viewBox="0 0 130 140" width="108" height="116">
+            <ellipse cx="46" cy="34" rx="10" ry="27" transform="rotate(-12 46 34)" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+            <ellipse cx="46" cy="36" rx="5" ry="18" transform="rotate(-12 46 36)" fill="#ffb8d6"/>
+            <ellipse cx="78" cy="34" rx="10" ry="27" transform="rotate(12 78 34)" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+            <ellipse cx="78" cy="36" rx="5" ry="18" transform="rotate(12 78 36)" fill="#ffb8d6"/>
+            <ellipse cx="62" cy="108" rx="28" ry="23" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+            <circle cx="62" cy="74" r="31" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+            <circle cx="51" cy="70" r="4" fill="#5c2c46"/>
+            <circle cx="73" cy="70" r="4" fill="#5c2c46"/>
+            <ellipse cx="44" cy="78" rx="6" ry="3.5" fill="#ff9ec7" opacity="0.75"/>
+            <ellipse cx="80" cy="78" rx="6" ry="3.5" fill="#ff9ec7" opacity="0.75"/>
+            <polygon points="62,75 58,80 66,80" fill="#ff7eb3"/>
+            <path d="M56 84 Q62 89 68 84" fill="none" stroke="#5c2c46" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="94" cy="102" rx="11" ry="13" fill="#ff5c8a" stroke="#7d3c5d" stroke-width="2.5"/>
+            <path d="M88 90 L94 95 L100 90" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <span class="mini-bubble-tag">Tap me!</span>
+        </button>
+      </div>
+
+      <div id="wish-banner" class="wish-banner hidden" aria-live="polite">
+        <span class="wish-text">Make a wish! ♡</span>
+        <span id="floating-hearts-burst" class="wish-hearts" aria-hidden="true">💖 ✨ 🎀 🌸</span>
+      </div>
+
+      <div class="cake-actions">
+        <button id="blow-candles-btn" type="button" class="btn-wonderland primary-cta">
+          BLOW THE CANDLES ♡
+        </button>
+
+        <button id="read-message-btn" type="button" class="btn-wonderland secondary-cta hidden">
+          READ YOUR MESSAGE 💌
+        </button>
+      </div>
+    </section>
+
+    <section id="bunny-run-section" class="wonderland-section card-surface" aria-labelledby="bunny-run-heading">
+      <div class="section-header-row">
+        <span class="tag-pill lavender-tag">🐇 Bunny Run & Motivation</span>
+        <button type="button" class="mini-secret-btn interactive-deco" data-secret="photoStar" title="Klik bintang ini!">⭐</button>
+      </div>
+
+      <h2 id="bunny-run-heading" class="playful-heading">Little Bunny Dash & Sweet Quotes ♡</h2>
+      <p class="section-sub">Klik tombolnya atau ketuk kelincinya biar dia berlari membawa pesan semangat buat Ayaa!</p>
+
+      <div class="bunny-track-card">
+        <div id="bunny-run-track" class="bunny-run-track" aria-label="Lintasan lari kelinci">
+          <span class="track-deco track-flower-1" aria-hidden="true">🌸</span>
+          <span class="track-deco track-star-1" aria-hidden="true">✨</span>
+          <span class="track-deco track-ribbon-1" aria-hidden="true">🎀</span>
+
+          <button id="running-bunny-btn" type="button" class="running-bunny-btn" aria-label="Kelinci berlari dan memberi quote">
+            <svg viewBox="0 0 120 120" width="76" height="76" aria-hidden="true">
+              <ellipse cx="44" cy="28" rx="9" ry="25" transform="rotate(-14 44 28)" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+              <ellipse cx="44" cy="30" rx="4.5" ry="17" transform="rotate(-14 44 30)" fill="#ffb8d6"/>
+              <ellipse cx="74" cy="28" rx="9" ry="25" transform="rotate(14 74 28)" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+              <ellipse cx="74" cy="30" rx="4.5" ry="17" transform="rotate(14 74 30)" fill="#ffb8d6"/>
+              <ellipse cx="60" cy="86" rx="26" ry="20" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+              <circle cx="60" cy="60" r="28" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+              <circle cx="50" cy="57" r="3.6" fill="#5c2c46"/>
+              <circle cx="70" cy="57" r="3.6" fill="#5c2c46"/>
+              <ellipse cx="44" cy="64" rx="5.5" ry="3.2" fill="#ff9ec7" opacity="0.75"/>
+              <ellipse cx="76" cy="64" rx="5.5" ry="3.2" fill="#ff9ec7" opacity="0.75"/>
+              <polygon points="60,61 56.5,65.5 63.5,65.5" fill="#ff7eb3"/>
+              <path d="M54 69 Q60 74 66 69" fill="none" stroke="#5c2c46" stroke-width="2.3" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="motivation-quote-box" aria-live="polite">
+          <p id="motivation-quote-text" class="motivation-quote-text"></p>
+          <div class="motivation-actions">
+            <button id="dash-bunny-btn" type="button" class="btn-wonderland primary-cta">
+              🐇 Lari & Kasih Quote
+            </button>
+            <button id="next-quote-btn" type="button" class="pill-btn soft-btn">
+              ✨ Quote Berikutnya
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="letter-section" class="wonderland-section card-surface" aria-labelledby="letter-heading">
+      <div class="section-header-row">
+        <span class="tag-pill peach-tag">💌 Birthday Letter</span>
+        <button type="button" class="mini-secret-btn interactive-deco" data-secret="letterRibbon" title="Klik pita surat ini!">🎀</button>
+      </div>
+
+      <h2 id="letter-heading" class="playful-heading">A Sweet Letter Just For You</h2>
+      <p class="section-sub">Tekan amplop pink di bawah ini untuk membuka suratnya perlahan.</p>
+
+      <div class="envelope-wrapper">
+        <button id="envelope-toggle-btn" type="button" class="pink-envelope" aria-expanded="false" aria-controls="letter-paper-box">
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="envelope-seal" aria-hidden="true">♡</span>
+          <span class="envelope-label">Klik Amplop Pink untuk Membuka Surat</span>
+        </button>
+      </div>
+
+      <div id="letter-paper-box" class="letter-paper-box hidden" aria-live="polite">
+        <div class="letter-washi-tape" aria-hidden="true">🎀 ♡ 🎀</div>
+        <h3 id="letter-greeting" class="letter-greeting"></h3>
+        <p id="letter-typed-text" class="letter-typed-text"></p>
+        <div class="letter-controls">
+          <button id="replay-typing-btn" type="button" class="pill-btn soft-btn">↻ Putar Ulang Ketikan</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery-section" class="wonderland-section card-surface" aria-labelledby="gallery-heading">
+      <div class="section-header-row">
+        <span class="tag-pill blue-tag">Scrapbook Memory Gallery</span>
+      </div>
+
+      <h2 id="gallery-heading" class="playful-heading">Little Polaroid Memories</h2>
+      <p class="section-sub">Klik foto polaroid mana saja untuk melihatnya lebih besar di lightbox!</p>
+
+      <div id="polaroid-gallery-grid" class="polaroid-grid"></div>
+    </section>
+
+    <section id="surprises-section" class="wonderland-section card-surface" aria-labelledby="surprises-heading">
+      <div class="section-header-row">
+        <span class="tag-pill yellow-tag">✨ Interactive Surprises</span>
+      </div>
+
+      <h2 id="surprises-heading" class="playful-heading">Tap Around The Wonderland!</h2>
+      <p class="section-sub">Coba klik kelinci, bintang, pita, ice cream, cupcake, atau permen di bawah ini.</p>
+
+      <div class="surprises-grid">
+        <button id="surprise-bunny-card" type="button" class="surprise-tile bunny-tile">
+          <span class="tile-emoji float-bob" aria-hidden="true">🐰</span>
+          <span class="tile-title">Cute Bunny</span>
+          <span class="tile-desc">Klik buat dengar pesan lucu acak!</span>
+        </button>
+
+        <button type="button" class="surprise-tile star-tile interactive-deco" data-secret="magicStar">
+          <span class="tile-emoji float-twinkle" aria-hidden="true">⭐</span>
+          <span class="tile-title">Wish Star</span>
+          <span class="tile-desc">Bintang kecil menyimpan rahasia manis.</span>
+        </button>
+
+        <button type="button" class="surprise-tile ribbon-tile interactive-deco" data-secret="sweetRibbon">
+          <span class="tile-emoji float-slow" aria-hidden="true">🎀</span>
+          <span class="tile-title">Pastel Ribbon</span>
+          <span class="tile-desc">Pita manis penuh doa baik.</span>
+        </button>
+
+        <button type="button" class="surprise-tile treat-tile interactive-deco" data-secret="iceCream">
+          <span class="tile-emoji treat-spin" aria-hidden="true">🍨</span>
+          <span class="tile-title">Strawberry Ice Cream</span>
+          <span class="tile-desc">Dingin, manis, dan bikin mood naik!</span>
+        </button>
+
+        <button type="button" class="surprise-tile treat-tile interactive-deco" data-secret="cupcake">
+          <span class="tile-emoji treat-bounce" aria-hidden="true">🧁</span>
+          <span class="tile-title">Pink Cupcake</span>
+          <span class="tile-desc">Satu cupcake ekstra buat kamu ♡</span>
+        </button>
+
+        <button type="button" class="surprise-tile treat-tile interactive-deco" data-secret="candy">
+          <span class="tile-emoji treat-wiggle" aria-hidden="true">🍬</span>
+          <span class="tile-title">Sugar Candy</span>
+          <span class="tile-desc">Permen warna-warni penuh kejutan!</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="final-section" class="wonderland-section final-card" aria-labelledby="final-heading">
+      <div class="final-deco-row" aria-hidden="true">
+        <span class="float-slow">🌸</span>
+        <span class="float-twinkle">💖</span>
+        <span class="float-slow-reverse">🌷</span>
+      </div>
+
+      <div class="final-bunny-stage" aria-hidden="true">
+        <svg viewBox="0 0 180 160" width="150" height="135">
+          <ellipse cx="66" cy="34" rx="11" ry="28" transform="rotate(-10 66 34)" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+          <ellipse cx="66" cy="36" rx="5.5" ry="19" transform="rotate(-10 66 36)" fill="#ffb8d6"/>
+          <ellipse cx="102" cy="34" rx="11" ry="28" transform="rotate(10 102 34)" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+          <ellipse cx="102" cy="36" rx="5.5" ry="19" transform="rotate(10 102 36)" fill="#ffb8d6"/>
+          <circle cx="84" cy="74" r="32" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+          <circle cx="72" cy="70" r="4" fill="#5c2c46"/>
+          <circle cx="96" cy="70" r="4" fill="#5c2c46"/>
+          <ellipse cx="65" cy="78" rx="6" ry="3.5" fill="#ff9ec7" opacity="0.75"/>
+          <ellipse cx="103" cy="78" rx="6" ry="3.5" fill="#ff9ec7" opacity="0.75"/>
+          <polygon points="84,75 80,80 88,80" fill="#ff7eb3"/>
+          <path d="M78 84 Q84 90 90 84" fill="none" stroke="#5c2c46" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="84" cy="124" rx="30" ry="22" fill="#fff7fa" stroke="#7d3c5d" stroke-width="3"/>
+          <rect x="58" y="102" width="52" height="24" rx="8" fill="#ffc2dc" stroke="#7d3c5d" stroke-width="2.5"/>
+          <path d="M58 108 Q68 116 78 108 T98 108 L110 108 L110 104 Q110 102 102 102 L66 102 Q58 102 58 104 Z" fill="#fff4bd" stroke="#7d3c5d" stroke-width="2"/>
+          <circle cx="84" cy="96" r="4.5" fill="#ff5c8a"/>
+        </svg>
+      </div>
+
+      <h2 id="final-heading" class="playful-title final-title">You Deserve All The Sweetest Things!</h2>
+      <p class="final-message">
+        Semoga setiap langkahmu ke depan selalu dipenuhi tawa hangat, mimpi yang perlahan terwujud,
+        orang-orang tulus yang menyayangimu, dan momen-momen kecil yang membuat hatimu merasa pulang.
+        Terima kasih sudah menjadi bagian manis di hari ini ♡
+      </p>
+
+      <button id="replay-surprise-btn" type="button" class="btn-wonderland primary-cta">
+        REPLAY THE SURPRISE ↻
+      </button>
+    </section>
+  </main>
+
+  <div id="lightbox-modal" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-card">
+      <button id="close-lightbox-btn" type="button" class="lightbox-close-btn" aria-label="Tutup pratinjau foto">&times;</button>
+      <img id="lightbox-img" src="" alt="Foto kenangan polaroid" class="lightbox-img" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
