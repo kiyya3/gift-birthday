@@ -978,12 +978,34 @@ body {
     border-radius: 20px;
   }
 
+  .page {
+    padding-top: 124px;
+  }
+
+  .deco-star {
+    top: 112px;
+    left: 14px;
+    font-size: 1.75rem;
+    z-index: 4;
+  }
+
+  .deco-ribbon {
+    bottom: 18px;
+    right: 12px;
+    font-size: 1.8rem;
+  }
+
+  .deco-bunny-corner {
+    bottom: 10px;
+    left: 10px;
+  }
+}
+
   .deco-bunny-corner,
   .deco-star,
   .deco-ribbon {
     transform: scale(0.8);
   }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *,
